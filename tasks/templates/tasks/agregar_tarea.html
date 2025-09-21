@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Tarea</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>➕ Agregar Nueva Tarea</h1>
+        
+        <form method="post">
+            {% csrf_token %}
+            <label for="titulo">Título:</label>
+            <input type="text" id="titulo" name="titulo" required>
+            
+            <label for="descripcion">Descripción:</label>
+            <textarea id="descripcion" name="descripcion" rows="4" placeholder="Descripción opcional..."></textarea>
+            
+            <button type="submit">Guardar Tarea</button>
+        </form>
+        
+        <div class="volver">
+            <a href="/"><button type="button" class="btn-volver">⬅️ Volver a la Lista</button></a>
+        </div>
+    </div>
+
+    {% load static %}
+    <script src="{% static 'tasks/js/main.js' %}"></script>
+</body>
+</html>

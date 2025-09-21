@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Tareas</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="user-info">
+            Bienvenido, {{ request.user.username }} | 
+            <a href="/logout/"><button class="btn-logout">Cerrar Sesión</button></a>
+        </div>
+        <h1>📝 Mis Tareas</h1>
+
+        <div class="botones-principales">
+            <a href="/agregar/"><button class="btn-agregar">➕ Agregar Nueva Tarea</button></a>
+<a href="/registro-eliminadas/"><button class="btn-volver">📋 Tareas Eliminadas</button></a>        </div>
+
+        <!-- Filtros -->
+        <div class="filtros">
+            <a href="/?filtro=todas">
+                <button class="btn-filtro {% if filtro_actual == 'todas' %}activo{% endif %}">
+                    Todas
+                </button>
+            </a>
+            <a href="/?filtro=pendientes">
+                <button class="btn-filtro {% if filtro_actual == 'pendientes' %}activo{% endif %}">
+                    Pendientes
+                </button>
+            </a>
+            <a href="/?filtro=completadas">
+                <button class="btn-filtro {% if filtro_actual == 'completadas' %}activo{% endif %}">
+                    Completadas
+                </button>
+            </a>
+        </div>
+        
+        {% for tarea in tareas %}
+            <div class="tarea {% if tarea.completada %}completada{% else %}pendiente{% endif %}">
+                <h3><a href="/tarea/{{ tarea.id }}/" class="titulo-link">{{ tarea.titulo }}</a></h3>                <p>{{ tarea.descripcion }}</p>
+                <small>Creada: {{ tarea.fecha_creacion }}</small>
+                {% if tarea.fecha_completada %}
+                    <br><small>Completada: {{ tarea.fecha_completada }}</small>
+                {% endif %}
+                
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox" 
+                           {% if tarea.completada %}checked{% endif %}
+                           onclick="window.location.href='/completar/{{ tarea.id }}/'">
+                    <label>Completada</label>
+                </div>
+                
+                <div class="botones">
+                    <a href="/eliminar/{{ tarea.id }}/" 
+                       onclick="return confirm('¿Estás seguro de que quieres eliminar esta tarea?')">
+                        <button class="btn-eliminar">🗑️ Eliminar</button>
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <p class="mensaje-vacio">No hay tareas {% if filtro_actual != 'todas' %}{{ filtro_actual }}{% endif %} para mostrar.</p>
+        {% endfor %}
+    </div>
+
+    {% load static %}
+    <script src="{% static 'tasks/js/main.js' %}"></script>
+</body>
+</html>

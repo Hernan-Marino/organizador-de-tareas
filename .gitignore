@@ -1,0 +1,25 @@
+# Base de datos
+*.sqlite3
+db.sqlite3
+
+# Entorno virtual
+prueba1/
+venv/
+env/
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Archivos de Django
+*.log
+local_settings.py
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Variables de entorno
+.env

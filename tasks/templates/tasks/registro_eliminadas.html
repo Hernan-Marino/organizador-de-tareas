@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Tareas Eliminadas</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'tasks/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Registro de Tareas Eliminadas</h1>
+        
+        <div class="volver">
+<a href="/"><button type="button" class="btn-volver">⬅️ Volver a Mis Tareas</button></a>        </div>
+        
+        {% for tarea in tareas_eliminadas %}
+            <div class="tarea registro-eliminada">
+                <h3>{{ tarea.titulo }}</h3>
+                <p>{{ tarea.descripcion }}</p>
+                
+                <div class="info-eliminada">
+                    <small><strong>Creada:</strong> {{ tarea.fecha_creacion }}</small><br>
+                    {% if tarea.fecha_completada %}
+                        <small><strong>Completada:</strong> {{ tarea.fecha_completada }}</small><br>
+                    {% endif %}
+                    <small><strong>Eliminada:</strong> {{ tarea.fecha_eliminacion }}</small><br>
+                    <small><strong>Motivo:</strong> {{ tarea.get_motivo_eliminacion_display }}</small>
+                </div>
+                
+                <div class="botones">
+                    <a href="/restaurar/{{ tarea.id }}/" 
+                       onclick="return confirm('¿Restaurar esta tarea a tu lista pendiente?')">
+                        <button class="btn-restaurar">🔄 Restaurar Tarea</button>
+                    </a>
+                </div>
+            </div>
+        {% empty %}
+            <p class="mensaje-vacio">No hay tareas eliminadas en el registro.</p>
+        {% endfor %}
+    </div>
+
+    {% load static %}
+    <script src="{% static 'tasks/js/main.js' %}"></script>
+</body>
+</html>
